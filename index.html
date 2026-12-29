@@ -981,20 +981,23 @@ h1.mast-title .accent{color:var(--jn-green)}
 .foot{background:transparent}
 
 /* ---------- 히어로 책장: 장 하나가 책 한 권. 높이 = 카드 수, 색 = 분야 ---------- */
-.shelf{position:absolute; right:24px; top:92px; width:344px; display:grid; gap:10px}
-.shelf-books{display:flex; align-items:flex-end; gap:4px; height:210px; padding:0 10px;
-  border-bottom:9px solid var(--shelf); border-radius:0 0 6px 6px; box-shadow:0 10px 0 -4px #D9C3A6}
-.spine{flex:1 1 0; min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:space-between;
-  padding:9px 0 6px; border-radius:7px 7px 2px 2px; color:var(--on-spine);
-  box-shadow:inset -3px 0 0 rgba(30,42,68,.08), inset 0 3px 0 rgba(255,255,255,.55);
+.shelf{position:absolute; right:20px; top:78px; width:410px; display:grid; gap:11px}
+.shelf-books{display:flex; align-items:flex-end; gap:5px; height:258px; padding:0 12px;
+  border-bottom:11px solid var(--shelf); border-radius:0 0 7px 7px;
+  box-shadow:0 12px 0 -4px #D9C3A6, 0 26px 32px -18px rgba(30,42,68,.4)}
+.spine{flex:1 1 0; min-width:0; position:relative; overflow:hidden; display:flex; flex-direction:column; align-items:center; justify-content:space-between;
+  padding:11px 0 7px; border-radius:10px 10px 3px 3px; color:var(--on-spine);
+  box-shadow:inset 0 4px 0 rgba(255,255,255,.6), inset -4px 0 7px rgba(30,42,68,.14), inset 4px 0 6px rgba(255,255,255,.4), inset 0 -11px 13px rgba(30,42,68,.1);
   transition:transform .2s cubic-bezier(.2,.7,.2,1), filter .2s}
-.spine[data-band="v"]{background:var(--spine-v)}
-.spine[data-band="b"]{background:var(--spine-b)}
-.spine[data-band="r"]{background:var(--spine-r)}
-.spine:nth-child(even){filter:brightness(1.06) saturate(.9)}
-.spine .sl{writing-mode:vertical-rl; font-size:11.5px; font-weight:700; letter-spacing:.04em; line-height:1;
-  overflow:hidden; white-space:nowrap; text-overflow:ellipsis; max-height:calc(100% - 24px)}
-.spine .sn{font-family:var(--display); font-size:11px; font-variant-numeric:tabular-nums}
+.spine[data-band="v"]{background:linear-gradient(177deg, color-mix(in srgb,var(--spine-v) 70%,#fff) 0%, var(--spine-v) 46%, color-mix(in srgb,var(--spine-v) 80%,#223049) 100%)}
+.spine[data-band="b"]{background:linear-gradient(177deg, color-mix(in srgb,var(--spine-b) 70%,#fff) 0%, var(--spine-b) 46%, color-mix(in srgb,var(--spine-b) 80%,#223049) 100%)}
+.spine[data-band="r"]{background:linear-gradient(177deg, color-mix(in srgb,var(--spine-r) 70%,#fff) 0%, var(--spine-r) 46%, color-mix(in srgb,var(--spine-r) 80%,#223049) 100%)}
+.spine::before{content:""; position:absolute; top:7px; left:8px; width:5px; bottom:12px; border-radius:4px;
+  background:linear-gradient(180deg, rgba(255,255,255,.78), rgba(255,255,255,0)); opacity:.7; pointer-events:none}
+.spine:nth-child(even){filter:brightness(1.04) saturate(.94)}
+.spine .sl{writing-mode:vertical-rl; font-size:13px; font-weight:700; letter-spacing:.04em; line-height:1;
+  overflow:hidden; white-space:nowrap; text-overflow:ellipsis; max-height:calc(100% - 26px)}
+.spine .sn{font-family:var(--display); font-size:12px; font-variant-numeric:tabular-nums}
 .spine:hover{transform:translateY(-7px) rotate(-1.5deg)}
 .spine.on{transform:translateY(-12px); outline:2px solid var(--jn-blue); outline-offset:2px}
 .spine:focus-visible{outline:2px solid var(--jn-blue); outline-offset:2px}
@@ -1309,6 +1312,39 @@ h1.mast-title .accent{color:var(--jn-green)}
 @keyframes guideGlow{0%,100%{box-shadow:0 0 0 0 rgba(168,27,143,.45)}50%{box-shadow:0 0 0 9px rgba(168,27,143,0)}}
 @media(prefers-reduced-motion:reduce){.guidelink{animation:none}}
 </style>
+<style id="soft3d">
+/* 전체 입체(soft dimension) — 면에만 음영, 글자는 그대로 */
+.kcard{ background:linear-gradient(180deg,#FFFFFF 0%,#FBFAF6 100%)!important; border-color:#ECEEF6!important;
+  box-shadow:0 1px 2px rgba(30,42,68,.06), 0 12px 26px -14px rgba(30,42,68,.26), inset 0 1px 0 rgba(255,255,255,.95)!important;
+  transition:border-color .16s, box-shadow .22s!important; }
+.kcard:hover{ box-shadow:0 2px 6px rgba(30,42,68,.1), 0 22px 40px -16px rgba(30,42,68,.34), inset 0 1px 0 rgba(255,255,255,.95)!important; }
+.bigsearch{ background:linear-gradient(180deg,#FFFFFF,#F7F6F1)!important;
+  box-shadow:0 2px 4px rgba(30,42,68,.07), 0 14px 26px -12px rgba(30,42,68,.26), inset 0 2px 0 rgba(255,255,255,.95), inset 0 -2px 4px rgba(30,42,68,.06)!important; }
+/* 버튼 — 또렷한 글로시 3D */
+#pinStart,.clcta,.qzcta,.guidelink{
+  background-image:linear-gradient(180deg, rgba(255,255,255,.34) 0%, rgba(255,255,255,0) 46%, rgba(18,28,52,.16) 100%)!important;
+  box-shadow:0 3px 5px rgba(30,42,68,.18), 0 11px 20px -7px rgba(30,42,68,.42), inset 0 1.5px 0 rgba(255,255,255,.55), inset 0 -3px 4px rgba(18,28,52,.14)!important;
+  transition:transform .13s, box-shadow .13s, filter .13s!important; }
+#pinStart:hover,.clcta:hover,.qzcta:hover,.guidelink:hover{ transform:translateY(-2px); filter:brightness(1.05); }
+#pinStart:active,.clcta:active,.qzcta:active,.guidelink:active{ transform:translateY(1px);
+  box-shadow:0 1px 2px rgba(30,42,68,.22), inset 0 2px 5px rgba(18,28,52,.2)!important; }
+/* 칩 — 글로시 알약 */
+.trychip,.sitchip{
+  background-image:linear-gradient(180deg, rgba(255,255,255,.95) 0%, rgba(244,243,249,.7) 55%, rgba(222,226,240,.55) 100%)!important;
+  box-shadow:0 2px 3px rgba(30,42,68,.1), 0 9px 15px -6px rgba(30,42,68,.32), inset 0 1.5px 0 rgba(255,255,255,.98), inset 0 -2px 3px rgba(30,42,68,.08)!important;
+  transition:transform .13s, box-shadow .13s!important; }
+.trychip:hover,.sitchip:hover{ transform:translateY(-2px);
+  box-shadow:0 3px 5px rgba(30,42,68,.14), 0 15px 22px -8px rgba(30,42,68,.4), inset 0 1.5px 0 rgba(255,255,255,.98)!important; }
+.modal-card{ box-shadow:0 24px 64px -22px rgba(30,42,68,.55), inset 0 1px 0 rgba(255,255,255,.95)!important; }
+.mast-stat b{ text-shadow:0 1px 0 rgba(255,255,255,.7); }
+</style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0055B8">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="업무사전">
 </head>
 <body>
 
@@ -1365,7 +1401,7 @@ h1.mast-title .accent{color:var(--jn-green)}
       <span class="mast-stat st-mine"><b id="stMine">0</b> 내가 추가한 지식</span>
       <span class="mast-trust">카드마다 신뢰도 표시</span>
       <span class="mast-trust">조례 원문 바로가기</span>
-      <span class="mast-trust">개정 매주 자동 점검</span>
+      <a class="mast-trust" href="changelog.html" style="text-decoration:none;cursor:pointer" title="갱신 로그 보기">개정 매주 자동 점검 <span style="color:var(--jn-blue);font-weight:800">›</span></a>
     </div>
     <div class="mast-ctas">
       <a class="guidelink" href="guide.html" target="_blank" rel="noopener">📖 이렇게 써요</a>
@@ -5025,6 +5061,60 @@ kbCountVisit();
   updateCta();
 })();
 
+</script>
+<div id="pwaBar" hidden>
+  <img src="icon-192.png" alt="" width="36" height="36">
+  <div class="pwt"><b>홈 화면에 추가</b><span>앱처럼 바로 열려요 · 오프라인도 OK</span></div>
+  <button id="pwaGo" type="button">추가</button>
+  <button id="pwaX" type="button" aria-label="닫기">✕</button>
+</div>
+<div id="pwaIos" hidden>
+  <div class="pwic">
+    <button id="pwaIosX" type="button" aria-label="닫기">✕</button>
+    <img src="icon-192.png" alt="" width="56" height="56">
+    <p><b>홈 화면에 추가하는 법 (아이폰)</b></p>
+    <p>맨 아래 <b>공유 버튼 ⬆️</b> 을 누르고<br><b>「홈 화면에 추가 ➕」</b> 를 선택하세요.</p>
+  </div>
+</div>
+<style id="pwaCss">
+#pwaBar{position:fixed;left:12px;right:12px;bottom:14px;z-index:9999;display:none;align-items:center;gap:12px;
+  background:#fff;border:1px solid #E4E7F2;border-radius:18px;padding:11px 13px;
+  box-shadow:0 12px 32px -8px rgba(30,42,68,.42);}
+#pwaBar.show{display:flex;}
+#pwaBar>img{border-radius:9px;flex:none;}
+#pwaBar .pwt{flex:1;min-width:0;line-height:1.3;}
+#pwaBar .pwt b{display:block;font-size:14.5px;color:#1E2A44;}
+#pwaBar .pwt span{font-size:12px;color:#6b7280;}
+#pwaGo{flex:none;font-weight:700;font-size:14px;color:#fff;background:#0055B8;border:none;border-radius:999px;padding:9px 20px;box-shadow:0 3px 9px -2px rgba(0,85,184,.6);cursor:pointer;}
+#pwaX{flex:none;background:none;border:none;color:#9aa3b2;font-size:17px;padding:4px 6px;line-height:1;cursor:pointer;}
+#pwaIos{position:fixed;inset:0;z-index:10000;display:none;align-items:flex-end;justify-content:center;background:rgba(20,28,48,.5);}
+#pwaIos.show{display:flex;}
+#pwaIos .pwic{background:#fff;border-radius:22px 22px 0 0;padding:28px 24px 40px;max-width:480px;width:100%;text-align:center;position:relative;}
+#pwaIos .pwic img{border-radius:13px;margin-bottom:10px;}
+#pwaIos .pwic p{margin:6px 0;font-size:15px;color:#1E2A44;line-height:1.55;}
+#pwaIosX{position:absolute;top:12px;right:14px;background:none;border:none;font-size:20px;color:#9aa3b2;cursor:pointer;}
+@media(min-width:760px){#pwaBar{left:auto;right:18px;max-width:380px;}}
+</style>
+<script>
+(function(){
+  if('serviceWorker' in navigator){ window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); }); }
+  var bar=document.getElementById('pwaBar'), ios=document.getElementById('pwaIos'), deferred=null;
+  var standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  var dismissed=false; try{dismissed=localStorage.getItem('pwaDismiss')==='1';}catch(_){}
+  var isIOS=/iPhone|iPad|iPod/i.test(navigator.userAgent||'')&&!window.MSStream;
+  var isMobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent||'')||window.innerWidth<760;
+  function showBar(){ if(standalone||dismissed||!isMobile)return; bar.hidden=false; bar.classList.add('show'); }
+  window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); deferred=e; showBar(); });
+  if(isIOS){ window.addEventListener('load',function(){ setTimeout(showBar,1200); }); }
+  var go=document.getElementById('pwaGo'); if(go) go.addEventListener('click',function(){
+    if(deferred){ deferred.prompt(); deferred.userChoice.finally(function(){deferred=null;bar.classList.remove('show');}); }
+    else if(isIOS){ ios.hidden=false; ios.classList.add('show'); } else { bar.classList.remove('show'); }
+  });
+  var x=document.getElementById('pwaX'); if(x) x.addEventListener('click',function(){ bar.classList.remove('show'); try{localStorage.setItem('pwaDismiss','1');}catch(_){} });
+  var ix=document.getElementById('pwaIosX'); if(ix) ix.addEventListener('click',function(){ ios.classList.remove('show'); });
+  if(ios) ios.addEventListener('click',function(e){ if(e.target===ios) ios.classList.remove('show'); });
+  window.addEventListener('appinstalled',function(){ bar.classList.remove('show'); });
+})();
 </script>
 </body>
 </html>

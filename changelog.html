@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>살아있는 업무사전 · 갱신 로그</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gothic+A1:wght@400;600;700;800&display=swap">
+<style>
+:root{--blue:#0055B8;--navy:#1E2A44;--ink:#2a3550;--muted:#6b7686;--line:#E4E7F2;--bg:#F4F7FD;--grn:#15803D;--amber:#C2410C;}
+*{box-sizing:border-box;}
+html,body{margin:0;}
+body{font-family:'Gothic A1',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;}
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:16px;padding:14px 20px;background:#fff;border-bottom:1px solid var(--line);}
+.bar .back{font-family:'Jua';font-size:16px;color:#fff;background:var(--blue);text-decoration:none;padding:10px 20px;border-radius:999px;white-space:nowrap;box-shadow:0 3px 8px -2px rgba(0,85,184,.5);}
+.bar .t{font-family:'Jua';font-size:19px;color:var(--navy);}
+.wrap{max-width:760px;margin:0 auto;padding:30px 18px 70px;}
+.lede{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px;box-shadow:0 10px 26px -14px rgba(30,42,68,.25);margin-bottom:26px;}
+.lede h1{font-family:'Jua';font-size:27px;color:var(--navy);margin:0 0 10px;}
+.lede p{margin:0;font-size:15px;color:var(--muted);}
+.lede b{color:var(--blue);}
+.tl{position:relative;padding-left:30px;}
+.tl::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:3px;background:var(--line);border-radius:2px;}
+.ev{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin-bottom:16px;box-shadow:0 8px 20px -14px rgba(30,42,68,.22);}
+.ev::before{content:"";position:absolute;left:-25px;top:22px;width:14px;height:14px;border-radius:50%;background:var(--blue);border:3px solid #fff;box-shadow:0 0 0 2px var(--line);}
+.ev .d{font-family:'Jua';font-size:15px;color:var(--blue);}
+.ev .k{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:3px 12px;margin-left:8px;}
+.k-check{color:var(--muted);background:#eef1f6;}
+.k-new{color:var(--blue);background:#E7F0FB;}
+.k-fix{color:var(--amber);background:#FBEEE6;}
+.ev h3{font-size:18px;color:var(--navy);margin:10px 0 6px;}
+.ev p{margin:0;font-size:14.5px;color:var(--ink);}
+.ev p.why{color:var(--muted);font-size:13px;margin-top:6px;}
+.note{text-align:center;color:var(--muted);font-size:13px;margin-top:26px;line-height:1.7;}
+.note a{color:var(--blue);font-family:'Jua';text-decoration:none;}
+</style>
+</head>
+<body>
+<div class="bar">
+  <a class="back" href="./">← 업무사전으로</a>
+  <div class="t">🔄 갱신 로그</div>
+</div>
+<div class="wrap">
+  <div class="lede">
+    <h1>이 사전은 스스로 최신을 지킵니다</h1>
+    <p>매주 월요일, AI가 감시 목록 <b>56건</b>(법령 26·조례 27·규칙 3)의 현행본을 법제처 원문과 대조해, 바뀐 내용이 있으면 카드·퀴즈를 고치고 같은 주소로 다시 올립니다. 아래는 그 기록이에요.</p>
+  </div>
+  <div class="tl">
+    <div class="ev">
+      <span class="d">2026. 12. 29.</span><span class="k k-new">공개</span>
+      <h3>「살아있는 업무사전」 정식 공개</h3>
+      <p>AI파트너스 우선 공개. 카드 144장 · 신뢰 도장 · 오늘의 5문제 · 사용설명서 함께 오픈.</p>
+    </div>
+    <div class="ev">
+      <span class="d">2026. 12. 28.</span><span class="k k-check">자동 점검</span>
+      <h3>법령·조례 56건 자동 점검 — 변경 없음</h3>
+      <p>감시 목록 전체를 현행본과 대조한 결과, 이번 주 개정 사항 없음.</p>
+      <p class="why">※ 매주 월요일 자동 실행</p>
+    </div>
+    <div class="ev">
+      <span class="d">2026. 12.</span><span class="k k-fix">제작·정정</span>
+      <h3>원작을 중랑구 실정으로 전수 교체</h3>
+      <p>공개 원작(화성특례시→광진구판)을 포크한 뒤, 카드 144장을 중랑구 조례·현행 법령과 하나씩 대조해 교체하고 원작의 오류도 바로잡았습니다.</p>
+      <p class="why">※ 이후의 모든 변경은 위 자동 점검 기록으로 남습니다</p>
+    </div>
+  </div>
+  <div class="note">
+    바뀐 카드에는 앞으로 <b>「🔄 이번 주 바뀜」</b> 표시가 붙습니다.<br>
+    <a href="./">← 업무사전으로 돌아가기</a>
+  </div>
+</div>
+</body>
+</html>
