@@ -1359,6 +1359,7 @@ h1.mast-title .accent{color:var(--jn-green)}
 <!-- 프로스티드 서브 내비 -->
 <header class="topbar">
   <div class="topbar-in">
+    <button class="menubtn" id="menuBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="menuDrawer"><span aria-hidden="true">☰</span> 차례</button>
     <button class="brand" id="homeBtn" type="button" title="처음 화면으로 (필터·검색 모두 해제)" aria-label="처음 화면으로">
       <span class="mark" aria-hidden="true">知</span>
       살아있는 업무사전 <small>AI 프롬프트 내장</small>
@@ -1372,6 +1373,13 @@ h1.mast-title .accent{color:var(--jn-green)}
     <button class="admbadge" id="admBadge" type="button" title="관리자 모드 · 승인 대기함 열기">🔑 관리자 <span class="n" id="admBadgeN">0</span></button>
   </div>
 </header>
+
+<div class="mdrawer" id="menuDrawer" role="dialog" aria-modal="true" aria-label="차례" hidden>
+  <div class="mdpanel">
+    <div class="mdhead"><b>차 례</b><button id="menuX" type="button" aria-label="닫기">✕</button></div>
+    <nav class="mdlist" id="menuList"></nav>
+  </div>
+</div>
 
 <!-- 히어로 타일 -->
 <section class="masthead">
@@ -1410,12 +1418,14 @@ h1.mast-title .accent{color:var(--jn-green)}
       <button class="qzcta" id="qzOpen" type="button">✏️ 오늘의 5문제 <span class="qz-badge" id="qzBadge">새 문제</span></button>
     </div>
     <p class="mast-ctahint"><b>필독 코스</b> 꼭 봐야 할 카드만 모아 보기 · <b>첫 30일 체크리스트</b> 첫 한 달 할 일 16가지 · <b>오늘의 5문제</b> 매일 바뀌는 퀴즈</p>
+    <div class="minis"><button id="pwaBtn" type="button">📲 폰에 아이콘 만들기</button><button id="copyUrl" type="button" aria-live="polite">🔗 주소 복사</button></div>
     <div class="mast-search">
       <label class="bigsearch" id="bigsearchBox">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
         <input id="mainSearch" type="search" placeholder="연차? 야근수당? 품의? 신규자 말로 검색해도 찾아드려요" autocomplete="off" aria-label="지식 검색">
         <button class="clear" id="clearBtn" type="button">지우기</button>
       </label>
+      <button class="gores" id="goRes" type="button" hidden></button>
       <div class="tryline">
         <span class="rl">처음이면 눌러 보세요</span>
         <div class="tryrow" id="tryRow" role="group" aria-label="예시 질문: 누르면 답 카드가 열려요">
@@ -1495,7 +1505,7 @@ h1.mast-title .accent{color:var(--jn-green)}
 </footer>
 
 <button class="fab" id="fabBtn" type="button" aria-haspopup="dialog">
-  <span class="fplus">＋</span> <span class="flbl">지식 요청·추가</span>
+  <span class="fplus">＋</span> <span class="flbl">의견·지식 보태기</span>
 </button>
 
 <!-- 오늘의 5문제 -->
@@ -1535,7 +1545,7 @@ h1.mast-title .accent{color:var(--jn-green)}
       </ul>
       <p class="abnote">법령·조례가 바뀌었는지 <b>매주 월요일</b> 점검해 카드를 고칩니다. 마지막 점검: <b id="abChecked"></b>. 그래도 최종 판단은 현행 규정과 담당부서 확인으로 해 주세요.</p>
       <h3>누가 만들었나요</h3>
-      <p>중랑AI혁신팀이 만들고 관리합니다. 틀린 곳을 보면 카드를 펼쳐 맨 아래 <b>"✉️ 틀린 곳이 있나요? 알려주기"</b>를, 없는 내용이 필요하면 오른쪽 아래 <b>"＋ 지식 요청·추가"</b>를 눌러 주세요. 쓰고 보내기만 누르면 바로 전달됩니다.</p>
+      <p>중랑AI혁신팀이 만들고 관리합니다. 틀린 곳을 보면 카드를 펼쳐 맨 아래 <b>"✉️ 틀린 곳이 있나요? 알려주기"</b>를, 없는 내용이 필요하거나 하고 싶은 말이 있으면 오른쪽 아래 <b>"＋ 의견·지식 보태기"</b>를 눌러 주세요. 쓰고 보내기만 누르면 바로 전달됩니다.</p>
       <div class="abgo">
         <button class="go1" id="abPinGo" type="button">⭐ 필독 코스부터 보기</button>
         <button class="go2" id="abSearchGo" type="button">🔍 바로 검색하기</button>
@@ -1569,13 +1579,39 @@ h1.mast-title .accent{color:var(--jn-green)}
       <button class="modal-x" id="kmodalX" type="button" aria-label="닫기">✕</button>
     </div>
     <div class="mtabs" role="tablist">
-      <button class="mtab on" data-pane="req" type="button" role="tab">🙋 필요지식 요청</button>
+      <button class="mtab on" data-pane="say" type="button" role="tab">💬 자유 한마디</button>
+      <button class="mtab" data-pane="req" type="button" role="tab">🙋 필요지식 요청</button>
       <button class="mtab" data-pane="add" type="button" role="tab">✍ 내 지식 추가</button>
       <button class="mtab" data-pane="adm" type="button" role="tab" id="admTab" hidden>🔑 관리자</button>
     </div>
 
+    <!-- ⓪ 자유 한마디: 카드와 상관없는 의견 -->
+    <div class="mpane on" data-pane="say">
+      <div id="sayForm">
+        <p class="mdesc">좋았던 점, 불편한 점, 바라는 점을 <b>아무거나 편하게</b> 적어 주세요. <b>중랑AI혁신팀</b>에 바로 전달되고 이름은 남지 않아요. 답을 받고 싶으면 부서·이름을 함께 적어 주세요. 개인정보는 적지 마세요.</p>
+        <div class="saykinds" id="sayKinds" role="group" aria-label="어떤 이야기인가요 (선택)">
+          <button type="button" data-say="좋아요" aria-pressed="false">👍 좋아요</button>
+          <button type="button" data-say="불편해요" aria-pressed="false">😣 불편해요</button>
+          <button type="button" data-say="이랬으면 해요" aria-pressed="false">💡 이랬으면 해요</button>
+        </div>
+        <div class="fld">
+          <label for="sayMsg">하고 싶은 말 <span style="color:#c0392b">*</span></label>
+          <textarea id="sayMsg" rows="5" maxlength="1400" placeholder="예: 글씨가 더 크면 좋겠어요 / 출장 카드 덕분에 쉽게 끝냈어요"></textarea>
+        </div>
+        <div class="mbtns">
+          <button class="btn btn--pri" id="saySend" type="button">보내기</button>
+          <button class="btn btn--ghost" id="sayCopy" type="button" hidden>문안 복사</button>
+        </div>
+        <p class="sayerr" id="sayErr" role="alert" hidden></p>
+      </div>
+      <div class="sayok" id="sayOk" role="status" hidden>
+        <b>✅ 보냈어요. 고맙습니다!</b>
+        <button class="btn btn--ghost" id="sayAgain" type="button">하나 더 보내기</button>
+      </div>
+    </div>
+
     <!-- ① 필요지식 요청 -->
-    <div class="mpane on" data-pane="req">
+    <div class="mpane" data-pane="req">
       <p class="mdesc" id="reqDesc"></p>
       <div class="dwarn" id="reqWarn" hidden>관리자 확인 후 <b>공개 웹에 그대로 게시되어 누구나 보고 답할 수 있습니다</b>. 개인정보·미공개 내부자료·특정인을 지목하는 내용은 적지 마세요.</div>
       <div class="fld">
@@ -2711,13 +2747,13 @@ function fillCatSelects(){
 }
 renderCatBar();
 /* 카드 목록 맨 위로 스크롤(offsetTop은 가장 가까운 기준 상자 기준이라 페이지 위치가 아님) */
-function scrollToGrid(){ const g=$('#grid'); if(!g) return; scrollTo({top:Math.max(0, g.getBoundingClientRect().top+scrollY-140), behavior:'smooth'}); }
+function scrollToGrid(){ const g=$('.results-head'), t=$('.topbar'); if(!g) return; scrollTo({top:Math.max(0, g.getBoundingClientRect().top+scrollY-(t?t.offsetHeight:52)-20), behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}); }
 $('#pinStart').onclick=()=>{ state.pin=!state.pin; render(); if(state.pin) scrollToGrid(); };
 SITS.forEach(s0=>{
   const b=document.createElement('button');
   b.className='sitchip'; b.type='button'; b.dataset.sit=s0.key;
   b.innerHTML=`${s0.emo} ${esc(s0.label)}`;
-  b.onclick=()=>{ state.sit=state.sit===s0.key?null:s0.key; state.cat=null; state.mine=false; state.fav=false; render(); };
+  b.onclick=()=>{ state.sit=state.sit===s0.key?null:s0.key; state.cat=null; state.mine=false; state.fav=false; render(); if(state.sit) scrollToGrid(); };
   $('#sitRow').appendChild(b);
 });
 $$('.segbtn').forEach(b=>b.onclick=()=>{ state.status=b.dataset.st; render(); });
@@ -4207,13 +4243,14 @@ function onSearch(v){
   if(mainSearch.value!==v) mainSearch.value=v;
   if(topSearch.value!==v) topSearch.value=v;
   render();
+  const gr=$('#goRes'); gr.hidden=!state.q; gr.textContent=`결과 ${$('#count').textContent}건 보기 ↓`;
 }
 /* 처음 화면으로: 로고 클릭·Home키. 필터·검색·열린 카드를 모두 되돌린다 */
 function goHome(opts){
   $$('.kcard.open').forEach(x=>{ x.classList.remove('open'); x.querySelector('.khead').setAttribute('aria-expanded','false'); });
   state.open=null;
   state.q=''; state.cat=null; state.sit=null; state.mine=false; state.fav=false; state.status='all'; state.renew=false;
-  mainSearch.value=''; topSearch.value='';
+  mainSearch.value=''; topSearch.value=''; $('#goRes').hidden=true;
   if(location.hash){ try{history.replaceState({},'',location.pathname+location.search)}catch(_){} }
   render();
   scrollTo({top:0, behavior:(opts&&opts.instant)?'auto':'smooth'});
@@ -4236,6 +4273,10 @@ $('#fchips').addEventListener('click',e=>{
   render();
 });
 mainSearch.addEventListener('input',e=>onSearch(e.target.value));
+/* 검색: 엔터(휴대폰은 자판의 검색)나 '결과 보기'를 누르면 결과로 내려간다. 치는 도중에는 검색창이 달아나지 않게 그대로 둔다 */
+function goResults(el){ if(!state.q) return; if(el) el.blur(); scrollToGrid(); }
+[mainSearch, topSearch].forEach(el=>el.addEventListener('keydown',e=>{ if(e.key==='Enter' && !e.isComposing && e.keyCode!==229){ e.preventDefault(); goResults(el); } }));
+$('#goRes').onclick=()=>goResults(mainSearch);
 topSearch.addEventListener('input',e=>onSearch(e.target.value));
 $('#clearBtn').onclick=()=>{ onSearch(''); mainSearch.focus(); };
 $('#resetBtn').onclick=()=>{ state.q=''; state.cat=null; state.sit=null; state.mine=false; state.fav=false; state.status='all'; state.renew=false;
@@ -4262,8 +4303,9 @@ let editingUid=null;
 function openModal(pane, prefillQ){
   kmodal.classList.add('open');
   document.body.style.overflow='hidden';
-  switchPane(pane||'req');
+  switchPane(pane||'say');
   if(pane==='adm'){ return; }
+  if(!pane||pane==='say'){ setTimeout(()=>$('#sayMsg').focus(),60); return; }
   if(pane==='req'){
     if(prefillQ) $('#reqQ').value=prefillQ;
     renderReqList();
@@ -4283,10 +4325,52 @@ function switchPane(p){
   if(p==='req'){ setupReqPane(); if(!PORTAL_ON) renderReqList(); }
   if(p==='adm'){ admRender(); if(isAdmin()) admLoad(true); else setTimeout(()=>$('#admPw').focus(),60); }
 }
-$('#fabBtn').onclick=()=>openModal('req');
+$('#fabBtn').onclick=()=>openModal('say');
 $('#kmodalX').onclick=closeModal;
 kmodal.addEventListener('click',e=>{ if(e.target===kmodal) closeModal(); });
 $$('.mtab').forEach(t=>t.onclick=()=>switchPane(t.dataset.pane));
+
+/* ---------- 모바일 차례: 왼쪽 목차(#catBar)를 그대로 옮겨 보여 준다 ---------- */
+(function(){
+  const dr=$('#menuDrawer'), bt=$('#menuBtn'), ls=$('#menuList');
+  const close=()=>{ if(dr.hidden) return; dr.hidden=true; bt.setAttribute('aria-expanded','false'); document.body.style.overflow=''; };
+  const add=(html,on,go)=>{ const b=document.createElement('button'); b.type='button'; b.innerHTML=html; b.classList.toggle('on',on);
+    b.onclick=()=>{ close(); if(state.q) onSearch(''); state.pin=false; go(); setTimeout(scrollToGrid,30); }; ls.appendChild(b); };
+  bt.onclick=()=>{
+    ls.innerHTML='';
+    add(`<span class="num">📚</span>전체 보기<span class="cnt">${OFFICIAL.length}</span>`, !state.cat&&!state.fav&&!state.mine&&!state.sit&&!state.q,
+      ()=>{ state.cat=null; state.sit=null; state.fav=false; state.mine=false; render(); });
+    $$('#catBar .tocbtn').forEach(o=>{ const on=o.classList.contains('on');
+      add(o.innerHTML, on, ()=>{ if(on) render(); else o.click(); }); });
+    dr.hidden=false; bt.setAttribute('aria-expanded','true'); document.body.style.overflow='hidden';
+    const cur=ls.querySelector('.on'); if(cur) cur.scrollIntoView({block:'nearest'});
+    $('#menuX').focus();
+  };
+  $('#menuX').onclick=()=>{ close(); bt.focus(); };
+  dr.addEventListener('click',e=>{ if(e.target===dr) close(); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') close(); });
+})();
+
+/* ---------- ⓪ 자유 한마디: 의견함에 '(사이트 전체)' 의견으로 들어간다 ---------- */
+let sayKind='';
+function sayText(){ return `[자유 한마디${sayKind?' · '+sayKind:''}] ${$('#sayMsg').value.trim()}`; }
+function sayPick(k){ sayKind=k; $$('#sayKinds button').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.say===k))); }
+$('#sayKinds').onclick=e=>{ const b=e.target.closest('[data-say]'); if(b) sayPick(sayKind===b.dataset.say?'':b.dataset.say); };
+$('#saySend').onclick=async ()=>{
+  const ta=$('#sayMsg'), btn=$('#saySend'), er=$('#sayErr');
+  if(ta.value.trim().length<2){ toast('하고 싶은 말을 한 줄이라도 적어 주세요'); ta.focus(); return; }
+  btn.disabled=true; btn.textContent='보내는 중…'; er.hidden=true;
+  try{
+    await kbRpc('kb_send_feedback', {p_card:'', p_body:sayText(), p_link:location.href.split('#')[0], p_asof:'', p_kind:'fix'});
+    ta.value=''; sayPick(''); $('#sayCopy').hidden=true; $('#sayForm').hidden=true; $('#sayOk').hidden=false; $('#sayAgain').focus();
+  }catch(err){
+    if(err&&err.net){ $('#sayCopy').hidden=false; er.textContent=`지금은 바로 보내지 못했어요. 쓴 내용은 그대로 있어요. 다시 보내거나 "문안 복사"로 ${KB_STORE.to}에 전해 주세요.`; }
+    else er.textContent=(err&&err.message)||'보내지 못했어요. 잠시 뒤에 다시 눌러 주세요.';
+    er.hidden=false;
+  }finally{ btn.disabled=false; btn.textContent='보내기'; }
+};
+$('#sayCopy').onclick=()=>copyText(sayText(), `문안을 복사했어요. ${KB_STORE.to}에 전해 주세요`);
+$('#sayAgain').onclick=()=>{ $('#sayOk').hidden=true; $('#sayForm').hidden=false; $('#sayMsg').focus(); };
 
 /* ---------- ① 필요지식 요청 (보관함) ---------- */
 function getReqs(){ return loadJSON(QKEY); }
@@ -5062,58 +5146,102 @@ kbCountVisit();
 })();
 
 </script>
-<div id="pwaBar" hidden>
-  <img src="icon-192.png" alt="" width="36" height="36">
-  <div class="pwt"><b>홈 화면에 추가</b><span>앱처럼 바로 열려요 · 오프라인도 OK</span></div>
-  <button id="pwaGo" type="button">추가</button>
-  <button id="pwaX" type="button" aria-label="닫기">✕</button>
-</div>
-<div id="pwaIos" hidden>
+<div id="pwaSheet" role="dialog" aria-modal="true" aria-labelledby="pwaT" hidden>
   <div class="pwic">
-    <button id="pwaIosX" type="button" aria-label="닫기">✕</button>
-    <img src="icon-192.png" alt="" width="56" height="56">
-    <p><b>홈 화면에 추가하는 법 (아이폰)</b></p>
-    <p>맨 아래 <b>공유 버튼 ⬆️</b> 을 누르고<br><b>「홈 화면에 추가 ➕」</b> 를 선택하세요.</p>
+    <button id="pwaClose" type="button" aria-label="닫기">✕</button>
+    <img src="icon-192.png" alt="" width="64" height="64">
+    <h2 id="pwaT"></h2>
+    <ol id="pwaSteps"></ol>
+    <a id="pwaOut" hidden>기본 브라우저로 열기</a>
   </div>
 </div>
+<style id="menuCss">
+.menubtn{display:none;flex:none;align-items:center;gap:5px;font-size:14px;font-weight:700;color:#fff;background:var(--jn-blue);border:0;border-radius:999px;padding:9px 13px;min-height:38px;cursor:pointer;white-space:nowrap}
+@media(max-width:1023px){.menubtn{display:inline-flex}}
+@media(max-width:640px){.topbar-in{gap:8px}.topbar .brand{font-size:18px;gap:6px;min-width:0;white-space:nowrap}.topbar .brand .mark{display:none}}
+@media(max-width:359px){.topbar .brand{font-size:16px}.menubtn{padding:9px 10px}}
+@media print{.menubtn,.mdrawer{display:none!important}}
+.mdrawer{position:fixed;inset:0;z-index:9000;background:rgba(20,28,48,.5)}
+.mdrawer[hidden]{display:none}
+.mdpanel{position:absolute;left:0;top:0;bottom:0;width:min(320px,86vw);background:#fff;box-shadow:0 0 40px rgba(20,28,48,.35);display:flex;flex-direction:column;animation:mdIn .2s ease-out}
+@keyframes mdIn{from{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:reduce){.mdpanel{animation:none}}
+.mdhead{display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 8px 8px 22px;border-bottom:1px solid var(--hairline)}
+.mdhead b{font-family:var(--display);font-weight:400;font-size:19px;letter-spacing:.15em;color:var(--jn-blue)}
+.mdhead button{width:44px;height:44px;border:0;background:none;font-size:19px;color:#5b6577;cursor:pointer}
+.mdlist{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:8px 10px calc(20px + env(safe-area-inset-bottom))}
+.mdlist button{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;text-align:left;font-size:16px;color:var(--ink);background:none;border:0;border-radius:12px;padding:8px 12px;cursor:pointer}
+.mdlist .num{flex:none;width:24px;font-size:13px;font-weight:700;color:#5b6577;text-align:center}
+.mdlist .cnt{margin-left:auto;font-size:13px;color:#5b6577}
+.mdlist button.on{background:var(--p-blue);color:var(--jn-blue);font-weight:700}
+.mdlist button.on .num,.mdlist button.on .cnt{color:var(--jn-blue)}
+</style>
+<style id="sayCss">
+.mtabs{flex-wrap:wrap}
+.saykinds{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.saykinds button{font-size:15px;font-weight:600;color:var(--ink);background:#fff;border:1.5px solid #C9D0E0;border-radius:999px;padding:10px 16px;cursor:pointer}
+.saykinds button[aria-pressed="true"]{color:#fff;background:var(--jn-blue);border-color:var(--jn-blue)}
+#sayMsg{min-height:130px;font-size:16px}
+.sayerr{color:#a3262a;font-size:14px;font-weight:600;margin:10px 0 0}
+.sayok{text-align:center;padding:36px 0 24px}.sayok b{display:block;font-size:19px;margin-bottom:16px}
+#sayForm[hidden],.sayok[hidden]{display:none}
+</style>
 <style id="pwaCss">
-#pwaBar{position:fixed;left:12px;right:12px;bottom:14px;z-index:9999;display:none;align-items:center;gap:12px;
-  background:#fff;border:1px solid #E4E7F2;border-radius:18px;padding:11px 13px;
-  box-shadow:0 12px 32px -8px rgba(30,42,68,.42);}
-#pwaBar.show{display:flex;}
-#pwaBar>img{border-radius:9px;flex:none;}
-#pwaBar .pwt{flex:1;min-width:0;line-height:1.3;}
-#pwaBar .pwt b{display:block;font-size:14.5px;color:#1E2A44;}
-#pwaBar .pwt span{font-size:12px;color:#6b7280;}
-#pwaGo{flex:none;font-weight:700;font-size:14px;color:#fff;background:#0055B8;border:none;border-radius:999px;padding:9px 20px;box-shadow:0 3px 9px -2px rgba(0,85,184,.6);cursor:pointer;}
-#pwaX{flex:none;background:none;border:none;color:#9aa3b2;font-size:17px;padding:4px 6px;line-height:1;cursor:pointer;}
-#pwaIos{position:fixed;inset:0;z-index:10000;display:none;align-items:flex-end;justify-content:center;background:rgba(20,28,48,.5);}
-#pwaIos.show{display:flex;}
-#pwaIos .pwic{background:#fff;border-radius:22px 22px 0 0;padding:28px 24px 40px;max-width:480px;width:100%;text-align:center;position:relative;}
-#pwaIos .pwic img{border-radius:13px;margin-bottom:10px;}
-#pwaIos .pwic p{margin:6px 0;font-size:15px;color:#1E2A44;line-height:1.55;}
-#pwaIosX{position:absolute;top:12px;right:14px;background:none;border:none;font-size:20px;color:#9aa3b2;cursor:pointer;}
-@media(min-width:760px){#pwaBar{left:auto;right:18px;max-width:380px;}}
+.minis{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.minis button{font-size:13px;font-weight:600;color:var(--jn-blue);background:#fff;border:1px solid #A9C6EC;border-radius:999px;padding:8px 13px;min-height:36px;cursor:pointer}
+#pwaBtn{display:none}#pwaBtn.show{display:inline-block}
+.gores{display:block;margin:12px auto 0;font-size:16px;font-weight:700;color:#fff;background:var(--jn-blue);border:0;border-radius:999px;padding:12px 24px;cursor:pointer;box-shadow:0 8px 16px -8px rgba(0,85,184,.7)}
+.gores[hidden]{display:none}
+@media print{.minis,.gores{display:none!important}}
+@media(max-width:640px){.mast-ctas .guidelink{width:100%;justify-content:center;font-size:16px;padding:14px 20px}}
+#pwaSheet{position:fixed;inset:0;z-index:10000;display:flex;align-items:flex-end;justify-content:center;background:rgba(20,28,48,.55)}
+#pwaSheet[hidden]{display:none}
+#pwaSheet .pwic{position:relative;background:#fff;border-radius:22px 22px 0 0;padding:28px 24px calc(32px + env(safe-area-inset-bottom));max-width:480px;width:100%;text-align:center}
+#pwaSheet img{border-radius:15px}
+#pwaSheet h2{font-size:20px;margin:12px 0 14px;color:#1E2A44}
+#pwaSheet ol{margin:0;padding:0;list-style:none;text-align:left;counter-reset:s}
+#pwaSheet li{counter-increment:s;position:relative;padding:11px 0 11px 44px;font-size:17px;line-height:1.5;color:#1E2A44}
+#pwaSheet li::before{content:counter(s);position:absolute;left:0;top:9px;width:30px;height:30px;border-radius:50%;background:#0055B8;color:#fff;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center}
+#pwaOut{display:block;margin-top:14px;background:#0055B8;color:#fff;font-weight:700;font-size:17px;border-radius:999px;padding:14px;text-decoration:none}
+#pwaOut[hidden]{display:none}
+#pwaClose{position:absolute;top:8px;right:10px;width:44px;height:44px;background:none;border:0;font-size:20px;color:#5b6577;cursor:pointer}
 </style>
 <script>
 (function(){
-  if('serviceWorker' in navigator){ window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); }); }
-  var bar=document.getElementById('pwaBar'), ios=document.getElementById('pwaIos'), deferred=null;
-  var standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-  var dismissed=false; try{dismissed=localStorage.getItem('pwaDismiss')==='1';}catch(_){}
-  var isIOS=/iPhone|iPad|iPod/i.test(navigator.userAgent||'')&&!window.MSStream;
-  var isMobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent||'')||window.innerWidth<760;
-  function showBar(){ if(standalone||dismissed||!isMobile)return; bar.hidden=false; bar.classList.add('show'); }
-  window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); deferred=e; showBar(); });
-  if(isIOS){ window.addEventListener('load',function(){ setTimeout(showBar,1200); }); }
-  var go=document.getElementById('pwaGo'); if(go) go.addEventListener('click',function(){
-    if(deferred){ deferred.prompt(); deferred.userChoice.finally(function(){deferred=null;bar.classList.remove('show');}); }
-    else if(isIOS){ ios.hidden=false; ios.classList.add('show'); } else { bar.classList.remove('show'); }
-  });
-  var x=document.getElementById('pwaX'); if(x) x.addEventListener('click',function(){ bar.classList.remove('show'); try{localStorage.setItem('pwaDismiss','1');}catch(_){} });
-  var ix=document.getElementById('pwaIosX'); if(ix) ix.addEventListener('click',function(){ ios.classList.remove('show'); });
-  if(ios) ios.addEventListener('click',function(e){ if(e.target===ios) ios.classList.remove('show'); });
-  window.addEventListener('appinstalled',function(){ bar.classList.remove('show'); });
+  if('serviceWorker' in navigator) window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+  var $=function(i){return document.getElementById(i);}, btn=$('pwaBtn'), sheet=$('pwaSheet'), ev=null, ua=navigator.userAgent||'';
+  var URL_='https://jungnangai.github.io/JungnangAI/';
+  var ios=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1), and=/Android/i.test(ua);
+  var kakao=/KAKAOTALK/i.test(ua), inapp=kakao||/NAVER\(inapp|Instagram|FBAN|FBAV|Line\//i.test(ua);
+  var installed=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  if((ios||and)&&!installed) btn.classList.add('show');
+  window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); ev=e; });
+  window.addEventListener('appinstalled',function(){ btn.classList.remove('show'); close(); });
+  function open(){
+    var steps,title='폰에 아이콘 만드는 법',out=$('pwaOut'); out.hidden=true;
+    if(inapp){ title='먼저 기본 브라우저로 열어 주세요';
+      steps=[ios?'이 화면을 <b>사파리</b>로 여세요':'이 화면을 <b>크롬</b>으로 여세요','거기서 <b>「폰에 아이콘 만들기」</b>를 다시 누르세요'];
+      if(kakao){ out.href='kakaotalk://web/openExternal?url='+encodeURIComponent(URL_); out.hidden=false; }
+      else steps[0]+=' (오른쪽 위나 아래의 메뉴 → 다른 브라우저로 열기)';
+    } else if(ios) steps=['화면 아래나 위의 <b>공유 버튼</b>(네모에서 화살표가 나오는 모양)을 누르세요. 안 보이면 <b>⋯</b> 안에 있어요','목록을 내려 <b>「홈 화면에 추가」</b>를 누르세요','오른쪽 위 <b>「추가」</b>를 누르면 끝!'];
+    else steps=['브라우저의 <b>메뉴 버튼</b>(⋮ 또는 ≡)을 누르세요','<b>「홈 화면에 추가」</b>나 <b>「앱 설치」</b>를 누르세요','<b>「추가」</b>나 <b>「설치」</b>를 누르면 끝!'];
+    $('pwaT').textContent=title; $('pwaSteps').innerHTML=steps.map(function(x){return '<li>'+x+'</li>';}).join('');
+    sheet.hidden=false; $('pwaClose').focus();
+  }
+  function close(){ sheet.hidden=true; }
+  btn.addEventListener('click',function(){ if(ev){ var e=ev; ev=null; e.prompt(); } else open(); });
+  $('pwaClose').addEventListener('click',close);
+  sheet.addEventListener('click',function(e){ if(e.target===sheet) close(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
+})();
+</script>
+<script>
+(function(){
+  var b=document.getElementById('copyUrl'); if(!b) return;
+  var U='https://jungnangai.github.io/JungnangAI/', t;
+  function done(ok){ b.textContent=ok?'✅ 복사됐어요':'🔗 주소 복사'; if(!ok) window.prompt('아래 주소를 복사하세요',U); clearTimeout(t); t=setTimeout(function(){b.textContent='🔗 주소 복사';},2000); }
+  function old(){ var a=document.createElement('textarea'); a.value=U; a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select(); var ok=false; try{ok=document.execCommand('copy');}catch(_){} a.remove(); done(ok); }
+  b.addEventListener('click',function(){ if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(U).then(function(){done(true);},old); else old(); });
 })();
 </script>
 </body>
