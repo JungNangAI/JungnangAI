@@ -2522,7 +2522,9 @@ function fillCatSelects(){
   fill('#ceCat', CATS.filter(c=>c.id!=='comm'));
 }
 renderCatBar();
-$('#pinStart').onclick=()=>{ state.pin=!state.pin; render(); if(state.pin) scrollTo({top:$('#grid').offsetTop-140, behavior:'smooth'}); };
+/* 카드 목록 맨 위로 스크롤(offsetTop은 가장 가까운 기준 상자 기준이라 페이지 위치가 아님) */
+function scrollToGrid(){ const g=$('#grid'); if(!g) return; scrollTo({top:Math.max(0, g.getBoundingClientRect().top+scrollY-140), behavior:'smooth'}); }
+$('#pinStart').onclick=()=>{ state.pin=!state.pin; render(); if(state.pin) scrollToGrid(); };
 SITS.forEach(s0=>{
   const b=document.createElement('button');
   b.className='sitchip'; b.type='button'; b.dataset.sit=s0.key;
@@ -2661,7 +2663,7 @@ $('#clList').addEventListener('click',e=>{
   const rel=e.target.closest('[data-clrel]');
   if(rel){ e.preventDefault(); clCloseModal(); openByTitle(rel.dataset.clrel); return; }
   if(e.target.closest('[data-clpin]')){ e.preventDefault(); clCloseModal(); state.pin=true; render();
-    scrollTo({top:$('#grid').offsetTop-140, behavior:'smooth'}); return; }
+    scrollToGrid(); return; }
   const box=e.target.closest('.clitem'); if(!box || e.target.tagName!=='INPUT') return;
   const done=clGet(); done[box.dataset.cl]=e.target.checked?1:0; if(!e.target.checked) delete done[box.dataset.cl];
   clSet(done); clRender();
@@ -3791,7 +3793,7 @@ function openByTitle(t){
   if(!d){ // 카드가 없으면 검색으로 안내
     state.cat=null; state.sit=null; state.mine=false; state.fav=false; state.status='all'; state.renew=false;
     onSearch(t); toast(`딱 맞는 카드가 없어 "${t}" 검색으로 안내했어요`);
-    scrollTo({top:$('#grid').offsetTop-140, behavior:'smooth'});
+    scrollToGrid();
     return;
   }
   state.q=''; state.cat=null; state.sit=null; state.mine=false; state.fav=false; state.status='all'; state.renew=false; state.pin=false;
@@ -3939,7 +3941,7 @@ grid.addEventListener('click',e=>{
   const rn=e.target.closest('[data-renew]');
   if(rn){ state.renew=true; state.status='all'; render();
     toast('🗓 매년 값이 바뀌는 카드만 모았어요. 올해 기준인지 확인하세요');
-    scrollTo({top:$('#grid').offsetTop-140, behavior:'smooth'}); return; }
+    scrollToGrid(); return; }
   if(e.target.closest('.aform')) return;   // 답변 폼 조작은 카드 토글로 번지지 않게
   const head=e.target.closest('.khead');
   if(head) toggleCard(head.closest('.kcard'));
